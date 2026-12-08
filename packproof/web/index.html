@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>PackProof — File delivery inspection</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="PackProof home">
+      <span class="brand-mark">P</span>
+      <span><strong>PackProof</strong><small>by Digital Works</small></span>
+    </a>
+    <div class="top-meta"><span class="local-indicator"><i></i> Runs on this computer</span><span class="version">v0.1.0</span></div>
+  </header>
+
+  <main id="top" class="shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">FILE DELIVERY CHECKER</p>
+        <h1>Send the right files.<br><span>With confidence.</span></h1>
+        <p class="lede">Inspect a folder, catch common delivery problems and create a ZIP with a file inventory and checksums. Your files stay on this computer.</p>
+      </div>
+      <div class="intro-note"><span class="note-icon">✓</span><div><strong>No account. No upload.</strong><small>PackProof runs locally and does not send files or reports to a server.</small></div></div>
+    </section>
+
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+    <section class="panel scan-panel" aria-labelledby="scan-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / INSPECT</p><h2 id="scan-title">Choose a delivery folder</h2><p>Enter the full folder path. PackProof reads file names and metadata, then hashes same-size files to identify exact duplicates.</p></div>
+        <span class="step-number">01</span>
+      </div>
+      <form id="scan-form">
+        <label for="folder">Folder path</label>
+        <div class="path-row"><input id="folder" name="folder" type="text" autocomplete="off" spellcheck="false" placeholder="D:\\Client\\Website-Delivery or /home/you/delivery" required><button class="button primary" id="scan-button" type="submit">Inspect folder <span aria-hidden="true">→</span></button></div>
+        <p class="field-help">Use an absolute path. On Windows, you can copy the folder path from File Explorer's address bar.</p>
+        <details class="advanced-inputs"><summary>Expected files (optional)</summary><label for="required-files">One relative path per line</label><textarea id="required-files" rows="3" placeholder="index.html&#10;assets/logo.svg&#10;README.md"></textarea><p class="field-help">PackProof will report which expected files are present or missing. Paths are checked relative to the selected folder.</p></details>
+      </form>
+      <div id="scan-progress" class="progress-panel" hidden><div class="progress-top"><span class="spinner"></span><strong id="scan-phase">Inspecting files…</strong><span id="scan-count" class="muted"></span><button id="cancel-scan" class="button quiet small" type="button">Stop</button></div><div class="progress-track"><div class="progress-fill"></div></div><p id="scan-path" class="progress-path"></p></div>
+    </section>
+
+    <section id="results" hidden>
+      <div class="results-heading"><div><p class="eyebrow">02 / REVIEW</p><h2>Inspection report</h2><p id="report-meta" class="muted"></p></div><div class="export-actions"><button class="button secondary small" data-export="csv">Export CSV</button><button class="button secondary small" data-export="json">Export JSON</button><button class="button secondary small" data-export="markdown">Export report</button></div></div>
+      <div class="metric-grid">
+        <article class="metric-card"><span class="metric-label">Files inspected</span><strong id="metric-files">—</strong><small id="metric-folders">— folders</small></article>
+        <article class="metric-card"><span class="metric-label">Total size</span><strong id="metric-size">—</strong><small>Logical file size</small></article>
+        <article class="metric-card"><span class="metric-label">Items to review</span><strong id="metric-flags">—</strong><small id="metric-sensitive">Sensitive-name warnings</small></article>
+        <article class="metric-card"><span class="metric-label">Exact duplicates</span><strong id="metric-duplicates">—</strong><small id="metric-duplicate-size">Potential duplicate bytes</small></article>
+      </div>
+
+      <div class="content-grid">
+        <section class="panel review-panel"><div class="section-heading compact"><div><p class="eyebrow">FOLDER CONTENTS</p><h3>Files and checks</h3></div><span id="file-total" class="count-pill"></span></div>
+          <div class="filter-row"><input id="file-search" type="search" placeholder="Search file names…" aria-label="Search files"><select id="file-filter" aria-label="Filter files"><option value="all">All files</option><option value="flagged">Needs review</option><option value="sensitive">Possible private data</option><option value="duplicates">Exact duplicates</option><option value="empty">Empty files</option></select><select id="file-sort" aria-label="Sort files"><option value="large">Largest first</option><option value="name">Name A–Z</option><option value="old">Oldest first</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>File</th><th>Type</th><th>Size</th><th>Modified</th><th>Review</th></tr></thead><tbody id="file-rows"></tbody></table></div>
+          <div class="table-footer"><span id="file-shown" class="muted"></span><span id="file-page" class="muted"></span><div><button id="file-prev" class="button quiet small" disabled>Previous</button><button id="file-next" class="button quiet small" disabled>Next</button></div></div>
+          <p class="footnote">Only the first 250 matching rows are displayed at a time. Exports contain the full report.</p>
+        </section>
+        <aside class="side-stack">
+          <section class="panel side-panel"><p class="eyebrow">DELIVERY CHECKLIST</p><h3>Expected files</h3><div id="required-results" class="check-list"><p class="muted">No expected files were specified.</p></div></section>
+          <section class="panel side-panel"><p class="eyebrow">EXACT DUPLICATES</p><h3>Repeated content</h3><div id="duplicate-results"><p class="muted">No exact duplicates found.</p></div></section>
+          <section class="panel side-panel"><p class="eyebrow">SCAN NOTES</p><h3>What was skipped</h3><div id="scan-diagnostics" class="diagnostics"></div></section>
+        </aside>
+      </div>
+
+      <section class="panel package-panel" aria-labelledby="package-title">
+        <div class="section-heading"><div><p class="eyebrow">03 / PACKAGE</p><h2 id="package-title">Prepare the delivery</h2><p>Choose what to leave out, add a short note and build a ZIP. PackProof verifies the archive and its checksums before offering the download.</p></div><span class="step-number">03</span></div>
+        <div class="package-grid">
+          <div class="package-details"><label for="project-name">Delivery name</label><input id="project-name" type="text" maxlength="160" value="Client delivery" placeholder="Project or client name"><label for="delivery-notes">Delivery note (optional)</label><textarea id="delivery-notes" rows="4" maxlength="20000" placeholder="A short note for the recipient…"></textarea><label for="extra-exclusions">Additional paths or filename patterns (optional)</label><textarea id="extra-exclusions" rows="3" placeholder="drafts/*&#10;internal-notes.txt&#10;*.psd"></textarea><p class="field-help">Patterns match file names or relative paths. Review them carefully before packaging.</p></div>
+          <div class="package-rules"><h3>Exclusion rules</h3><p class="muted">Sensitive and temporary files are excluded by default. Review the list before building the ZIP.</p>
+            <label class="toggle-row"><input type="checkbox" id="exclude-sensitive" checked><span><strong>Potentially sensitive files</strong><small>.env, private keys, credentials and similar names</small></span></label>
+            <label class="toggle-row"><input type="checkbox" id="exclude-junk" checked><span><strong>Operating-system metadata</strong><small>.DS_Store, Thumbs.db, desktop.ini</small></span></label>
+            <label class="toggle-row"><input type="checkbox" id="exclude-temp" checked><span><strong>Temporary and backup files</strong><small>.tmp, .bak, .old, editor swap files</small></span></label>
+            <label class="toggle-row"><input type="checkbox" id="exclude-vcs" checked><span><strong>Version-control metadata</strong><small>.git, .svn and .hg directories</small></span></label>
+            <label class="toggle-row"><input type="checkbox" id="exclude-dev"><span><strong>Development dependency folders</strong><small>node_modules, virtual environments and common caches</small></span></label>
+            <label class="toggle-row"><input type="checkbox" id="exclude-duplicates"><span><strong>Extra copies of exact duplicates</strong><small>Keep one copy of each identical file; first path alphabetically is retained</small></span></label>
+          </div>
+        </div>
+        <div class="package-footer"><div class="package-summary"><strong id="package-summary">Run an inspection before creating a package.</strong><small id="package-subsummary" class="muted">Files are not changed or deleted.</small><div id="package-exclusions" class="preview-exclusions"></div></div><div class="package-buttons"><button id="preview-package" class="button secondary" type="button" disabled>Preview exclusions</button><button id="build-package" class="button primary" type="button" disabled>Create verified ZIP <span aria-hidden="true">→</span></button></div></div>
+        <div id="package-progress" class="progress-panel" hidden><div class="progress-top"><span class="spinner"></span><strong id="package-phase">Preparing package…</strong><span id="package-count" class="muted"></span></div><div class="progress-track"><div class="progress-fill"></div></div><p id="package-path" class="progress-path"></p></div>
+        <div id="package-result" class="package-result" hidden><div><span class="success-mark">✓</span><div><strong>Package verified</strong><small id="package-result-text"></small></div></div><button id="download-package" class="button primary" type="button">Download ZIP <span aria-hidden="true">↓</span></button></div>
+      </section>
+    </section>
+
+    <footer><span>PackProof <span class="muted">·</span> Digital Works</span><span>Local-first · MIT License · No telemetry</span></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,31 @@
+name: Bug report
+description: Report a reproducible problem with PackProof
+labels: bug
+body:
+  - type: input
+    id: version
+    attributes:
+      label: PackProof version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system and Python version
+      placeholder: Windows 11, Python 3.12
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Do not include private file contents, credentials or unredacted personal paths.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behaviour
+    validations:
+      required: true
