@@ -1,5 +1,11 @@
 # PackProof
 
+![ PackProof — Inspect files. Package with confidence. ](docs/aurora-banner.svg)
+
+[Digital Works](https://tra1er.github.io/digital-work-portfolio/) · [Download source](https://github.com/Tra1er/packproof/archive/refs/heads/main.zip) · [Report an issue](https://github.com/Tra1er/packproof/issues)
+
+---
+
 **Inspect a folder. Catch common delivery problems. Build a verified ZIP.**
 
 PackProof is a free, local-first file delivery checker for freelancers, small teams and anyone who needs to hand files to another person. It inventories a folder, flags items worth reviewing, checks a delivery checklist, detects exact duplicates and creates a ZIP containing a file inventory and SHA-256 manifest.
