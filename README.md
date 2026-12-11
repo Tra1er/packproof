@@ -16,7 +16,7 @@ PackProof is a free, local-first file delivery checker for freelancers, small te
 - File contents are read only when hashing same-size duplicate candidates or building a package.
 - Designed for Windows first; the Python application is cross-platform.
 
-> **Status: 0.1.0 initial release candidate.** The automated test suite is included. Please report platform-specific problems before relying on PackProof for important client deliveries.
+> **Status: 0.1.0 public preview.** The automated test suite runs on Ubuntu, Windows and macOS with Python 3.10–3.13. Please report platform-specific problems before relying on PackProof for important client deliveries.
 
 ## What it does
 
@@ -55,6 +55,17 @@ PackProof is a free, local-first file delivery checker for freelancers, small te
 6. Review the report and package exclusions before creating the ZIP.
 
 No `pip install` step is required. PackProof uses the Python standard library.
+
+### Optional package installation
+
+From the extracted project directory, install the local package:
+
+```bash
+python -m pip install .
+packproof ui
+```
+
+You can also use `packproof scan /path/to/delivery` for a JSON report. The source ZIP workflow above remains the simplest option on Windows.
 
 ## macOS and Linux
 
