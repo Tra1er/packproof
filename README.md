@@ -16,7 +16,7 @@ PackProof is a free, local-first file delivery checker for freelancers, small te
 - File contents are read only when hashing same-size duplicate candidates or building a package.
 - Designed for Windows first; the Python application is cross-platform.
 
-> **Status: 0.1.0 public preview.** The automated test suite runs on Ubuntu, Windows and macOS with Python 3.10–3.13. Please report platform-specific problems before relying on PackProof for important client deliveries.
+> **Status: 0.1.0 public preview.** The current release gate runs the automated test suite on Ubuntu and Windows with Python 3.10–3.13. An earlier full matrix also passed on macOS; manual device checks remain a separate release-checklist item. Please report platform-specific problems before relying on PackProof for important client deliveries.
 
 ## What it does
 
