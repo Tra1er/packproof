@@ -1,0 +1,54 @@
+name: Publish Release
+
+on:
+  workflow_run:
+    workflows: ["Tests"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Build source and wheel distributions
+        run: |
+          python -m pip install --upgrade build
+          python -m build --outdir dist
+          python - <<'PY'
+          import glob, zipfile
+          wheel = glob.glob('dist/*.whl')[0]
+          with zipfile.ZipFile(wheel) as archive:
+              names = archive.namelist()
+              assert any(name.endswith('web/index.html') for name in names), 'PackProof web UI missing from wheel'
+              assert any(name.endswith('web/app.js') for name in names), 'PackProof browser script missing from wheel'
+          PY
+      - name: Smoke-test installed wheel
+        run: |
+          python -m pip install --no-deps dist/*.whl
+          cd "$RUNNER_TEMP"
+          python -m packproof --version
+      - name: Build portable source ZIP
+        run: |
+          VERSION="$(python -c 'from packproof import __version__; print(__version__)')"
+          git archive --format=zip --prefix="packproof-${VERSION}/" "${{ github.event.workflow_run.head_sha }}" > "dist/packproof-${VERSION}.zip"
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="$(python -c 'from packproof import __version__; print(__version__)')"
+          TAG="v${VERSION}"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; leaving it unchanged."
+          else
+            gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --target "${{ github.event.workflow_run.head_sha }}" --title "PackProof ${VERSION} — Public preview" --notes-file CHANGELOG.md --prerelease
+          fi
