@@ -2,7 +2,7 @@
 
 ![ PackProof — Inspect files. Package with confidence. ](docs/aurora-banner.svg)
 
-[Digital Works](https://tra1er.github.io/digital-work-portfolio/) · [Download source](https://github.com/Tra1er/packproof/archive/refs/heads/main.zip) · [Report an issue](https://github.com/Tra1er/packproof/issues)
+[Digital Works](https://tra1er.github.io/digital-work-portfolio/) · [v0.1.0 preview release](https://github.com/Tra1er/packproof/releases/tag/v0.1.0) · [Windows source ZIP](https://github.com/Tra1er/packproof/releases/download/v0.1.0/packproof-0.1.0.zip) · [Python wheel](https://github.com/Tra1er/packproof/releases/download/v0.1.0/packproof-0.1.0-py3-none-any.whl) · [Report an issue](https://github.com/Tra1er/packproof/issues)
 
 ---
 
@@ -48,7 +48,7 @@ PackProof is a free, local-first file delivery checker for freelancers, small te
 ## Quick start on Windows
 
 1. Install Python 3.10 or newer from [python.org](https://www.python.org/downloads/). During installation, enable the option to add Python to PATH if offered.
-2. Download the source ZIP from the GitHub repository and extract it.
+2. Download `packproof-0.1.0.zip` from the [v0.1.0 release](https://github.com/Tra1er/packproof/releases/tag/v0.1.0) and extract it.
 3. Double-click `Start-Windows.bat`.
 4. PackProof opens in your browser. Keep the terminal window open while using it.
 5. Paste the absolute path to the folder you want to inspect, then select **Inspect folder**.
@@ -58,10 +58,10 @@ No `pip install` step is required. PackProof uses the Python standard library.
 
 ### Optional package installation
 
-From the extracted project directory, install the local package:
+Download the wheel from the [v0.1.0 release](https://github.com/Tra1er/packproof/releases/tag/v0.1.0), then install it:
 
 ```bash
-python -m pip install .
+python -m pip install packproof-0.1.0-py3-none-any.whl
 packproof ui
 ```
 
